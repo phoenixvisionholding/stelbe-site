@@ -1,0 +1,430 @@
+/* ============================================================
+   Composants des pages « comment ça marche ».
+   Chargée EN PLUS de styles.css, jamais à la place : tous les
+   jetons (couleurs, espaces, rayons, échelle de titres) viennent
+   de styles.css. On n'en invente que deux, pour la conversation.
+   La page d'accueil ne charge pas ce fichier et n'est pas touchée.
+   ============================================================ */
+
+:root {
+  --msg-moi: #e3f4f4;
+  --ecran: #eef1f2;
+}
+.theme-sombre {
+  --msg-moi: #1d4a4c;
+  --ecran: #121e23;
+}
+
+/* ================= Bandeau de page ================= */
+
+.enTete { background: var(--ardoise); padding: 76px var(--espace-14) 88px var(--espace-14); }
+.enTete-rangee {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-14);
+  align-items: center;
+}
+.enTete-texte { flex: 999 1 400px; min-width: 0; }
+.enTete-visuel { flex: 1 1 380px; min-width: 0; }
+.enTete h1 {
+  margin: var(--espace-6) 0 0 0;
+  font-size: var(--titre-1);
+  line-height: 1.07;
+  font-weight: 700;
+  color: var(--texte);
+}
+
+/* Les trois faits sous le titre */
+.faits3 { list-style: none; margin: var(--espace-8) 0 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--espace-4); }
+.faits3 li { display: flex; gap: var(--espace-4); align-items: flex-start; }
+.faits3-coche {
+  width: 26px; height: 26px;
+  border-radius: var(--rayon-rond);
+  background: var(--action);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.faits3-titre { display: block; font-size: var(--corps); font-weight: 700; color: var(--texte); }
+.faits3-texte { display: block; font-size: var(--corps-petit); color: var(--texte-courant); line-height: 1.55; margin-top: 2px; }
+
+/* ================= Le téléphone et la conversation ================= */
+
+.tel {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  border-radius: 34px;
+  padding: 9px;
+  background: #0b1316;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, .3);
+}
+.tel-ecran {
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--ecran);
+  display: flex;
+  flex-direction: column;
+}
+/* L'écran est une surface claire : il ne doit pas hériter du thème d'un bandeau sombre. */
+.tel-ecran {
+  --fond: #ffffff;
+  --fond-calme: #f6f7f7;
+  --fond-carte: #ffffff;
+  --texte: #16242b;
+  --texte-courant: #43555c;
+  --texte-doux: #5a6a70;
+  --trait: #dfe4e6;
+  --msg-moi: #e3f4f4;
+  --ecran: #eef1f2;
+  background: var(--ecran);
+  color: var(--texte);
+}
+.tel-tete {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
+  padding: var(--espace-4);
+  background: var(--fond-carte);
+  border-bottom: 1px solid var(--trait);
+}
+.tel-rond {
+  width: 32px; height: 32px;
+  overflow: hidden;
+  border-radius: var(--rayon-rond);
+  background: var(--ardoise);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.tel-nom { font-weight: 700; font-size: var(--corps-petit); line-height: 1.2; color: var(--texte); }
+.tel-sous { font-size: var(--intertitre); color: var(--texte-doux); }
+
+.fil {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3);
+  padding: var(--espace-4) var(--espace-3) var(--espace-6) var(--espace-3);
+  min-height: 360px;
+}
+.fil-etiquette {
+  align-self: center;
+  font-size: var(--etiquette);
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+  background: var(--fond-carte);
+  border: 1px solid var(--trait);
+  border-radius: 20px;
+  padding: 3px 10px;
+}
+
+.msg {
+  max-width: 86%;
+  padding: 9px 12px 7px 12px;
+  border-radius: 14px;
+  font-size: var(--corps-petit);
+  line-height: 1.45;
+  color: var(--texte);
+  will-change: transform, opacity;
+}
+.msg--robot {
+  align-self: flex-start;
+  background: var(--fond-carte);
+  border: 1px solid var(--trait);
+  border-top-left-radius: 4px;
+}
+.msg--moi {
+  align-self: flex-end;
+  background: var(--msg-moi);
+  border-top-right-radius: 4px;
+}
+.msg-heure {
+  display: block;
+  text-align: right;
+  font-size: var(--etiquette);
+  color: var(--texte-doux);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+/* Ce que le moteur remplace par une vraie valeur */
+.msg-variable { border-bottom: 1.5px dotted var(--action); }
+
+/* Les boutons d'un message. Sur WhatsApp ils restent après l'appui :
+   la réponse de la personne apparaît en msg, le message ne change pas. */
+.msg-boutons { display: flex; flex-direction: column; gap: 6px; margin-top: var(--espace-2); }
+.msg-bouton {
+  display: block;
+  text-align: center;
+  border: 1px solid var(--trait);
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-weight: 500;
+  color: var(--action);
+  background: var(--fond);
+  font-size: var(--corps-petit);
+}
+
+/* Un vocal */
+.msg-vocal { display: flex; align-items: center; gap: var(--espace-3); min-width: 190px; }
+.msg-lecture {
+  width: 28px; height: 28px;
+  border-radius: var(--rayon-rond);
+  background: var(--action);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.msg-onde { flex: 1; height: 24px; display: flex; align-items: center; gap: 2px; }
+.msg-onde i { display: block; width: 3px; border-radius: 2px; background: var(--turquoise-vif); }
+.msg-duree { font-size: var(--intertitre); color: var(--texte-doux); font-variant-numeric: tabular-nums; }
+
+/* Une photo, un document */
+.msg-photo {
+  width: 100%;
+  max-width: 210px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: var(--espace-1);
+  display: block;
+}
+.msg-piece { display: flex; align-items: center; gap: var(--espace-3); }
+.msg-piece-icone {
+  width: 32px; height: 38px;
+  border-radius: 4px;
+  background: var(--vermillon);
+  color: #ffffff;
+  font-size: var(--etiquette);
+  font-weight: 700;
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 4px;
+  flex-shrink: 0;
+}
+.msg-piece-nom { font-size: var(--intertitre); font-weight: 500; word-break: break-word; color: var(--texte); }
+.msg-piece-taille { font-size: var(--etiquette); color: var(--texte-doux); }
+
+/* Rejouer l'échange */
+.rejouer {
+  margin: var(--espace-4) auto 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--espace-2);
+  background: none;
+  border: 1px solid var(--trait);
+  color: var(--texte-courant);
+  font-family: inherit;
+  font-size: var(--corps-petit);
+  border-radius: 20px;
+  padding: 7px 16px;
+  cursor: pointer;
+  min-height: 40px;
+}
+.rejouer:hover { color: var(--action); border-color: var(--action); }
+.rejouer:focus-visible { outline: 3px solid var(--turquoise-clair); outline-offset: 3px; }
+
+/* Au repos le fil est complet ; pendant le rejeu il réapparaît message par message. */
+.fil.rejoue .msg { opacity: 0; transform: translateY(8px); }
+.fil.rejoue .msg.vue { opacity: 1; transform: none; }
+.fil .msg { transition: opacity .35s ease, transform .35s ease; }
+
+/* ================= Les étapes, un geste chacune ================= */
+
+.etapes { list-style: none; margin: var(--espace-8) 0 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--espace-6); counter-reset: etape; }
+.etapes li { display: flex; gap: var(--espace-4); counter-increment: etape; }
+.etapes li::before {
+  content: counter(etape);
+  width: 38px; height: 38px;
+  flex-shrink: 0;
+  border-radius: var(--rayon-rond);
+  border: 2px solid var(--action);
+  color: var(--action);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  font-size: var(--corps-petit);
+}
+/* .etape-titre et .etape-texte viennent de styles.css : on ne les redefinit pas. */
+.geste { color: var(--texte); font-weight: 700; }
+
+/* Encadré « de l'autre côté » */
+.autreCote {
+  margin-top: var(--espace-8);
+  padding: var(--espace-6);
+  border-left: 3px solid var(--vermillon);
+  background: var(--fond-calme);
+  border-radius: 0 var(--rayon-m) var(--rayon-m) 0;
+}
+.autreCote p { margin: var(--espace-2) 0 0 0; font-size: var(--corps-petit); line-height: 1.6; color: var(--texte-courant); }
+.autreCote .intertitre { color: var(--vermillon-texte); }
+
+/* ================= Qui voit quoi ================= */
+
+.voitQuoi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--espace-4); margin-top: var(--espace-8); }
+@media (max-width: 860px) { .voitQuoi { grid-template-columns: minmax(0, 1fr); } }
+.voitCarte {
+  padding: var(--espace-6);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-m);
+  background: var(--fond-carte);
+}
+.voitCarte-qui {
+  font-size: var(--intertitre);
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+  margin-bottom: var(--espace-2);
+}
+.voitCarte p { margin: 0; font-size: var(--corps-petit); line-height: 1.6; color: var(--texte-courant); }
+.oui { color: var(--action); font-weight: 700; }
+.non { color: var(--vermillon-texte); font-weight: 700; }
+
+/* ================= Avant, après ================= */
+
+.avantApres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espace-4); margin-top: var(--espace-8); }
+@media (max-width: 860px) { .avantApres { grid-template-columns: minmax(0, 1fr); } }
+.colonne { padding: var(--espace-8); border-radius: var(--rayon-m); }
+.colonne--avant { background: var(--fond-calme); border: 1px solid var(--trait); }
+.colonne--apres { background: var(--fond-carte); border: 2px solid var(--action); }
+.colonne-titre {
+  font-size: var(--intertitre);
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.colonne--avant .colonne-titre { color: var(--texte-doux); }
+.colonne--apres .colonne-titre { color: var(--action); }
+.colonne ul { margin: var(--espace-4) 0 0 0; padding-left: 20px; font-size: var(--corps-petit); line-height: 1.7; color: var(--texte-courant); }
+.colonne li { margin-top: var(--espace-2); }
+
+/* ================= Le tableau des gestes ================= */
+
+.gestes { overflow-x: auto; margin-top: var(--espace-8); }
+.gestes table { border-collapse: collapse; width: 100%; min-width: 480px; }
+.gestes th, .gestes td {
+  text-align: left;
+  padding: var(--espace-4);
+  border-bottom: 1px solid var(--trait);
+  vertical-align: top;
+  font-size: var(--corps-petit);
+}
+.gestes th {
+  font-size: var(--intertitre);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+  font-weight: 700;
+}
+.gestes td { color: var(--texte-courant); line-height: 1.55; }
+.gestes td:first-child { font-weight: 700; color: var(--texte); white-space: nowrap; }
+/* Un libelle de ligne reste un th pour les lecteurs d'ecran, mais se lit
+   comme du texte courant et non comme l'en-tete de colonne. */
+.gestes tbody th {
+  font-size: var(--corps-petit);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--texte);
+}
+
+/* ================= Une journée, trois téléphones ================= */
+
+.journee { display: flex; flex-direction: column; gap: var(--espace-22); margin-top: var(--espace-11); }
+.moment { display: flex; flex-wrap: wrap; gap: var(--espace-14); align-items: center; }
+.moment-texte { flex: 999 1 380px; min-width: 0; }
+.moment-visuel { flex: 1 1 340px; min-width: 0; }
+.moment-heure {
+  font-size: var(--titre-3);
+  font-weight: 700;
+  color: var(--action);
+  font-variant-numeric: tabular-nums;
+}
+.moment-qui {
+  font-size: var(--intertitre);
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+  margin-top: var(--espace-1);
+}
+.moment-titre { font-size: var(--titre-3); font-weight: 700; margin: var(--espace-3) 0 0 0; line-height: 1.3; color: var(--texte); }
+.moment-texte p { margin: var(--espace-3) 0 0 0; font-size: var(--corps); line-height: 1.6; color: var(--texte-courant); }
+
+/* ================= Les messages types ================= */
+
+.cas { display: flex; flex-direction: column; gap: var(--espace-4); margin-top: var(--espace-8); }
+.casCarte {
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-m);
+  background: var(--fond-carte);
+  overflow: hidden;
+}
+.casCarte-tete {
+  padding: var(--espace-6) var(--espace-6) 0 var(--espace-6);
+}
+.casCarte-titre { font-size: var(--titre-3); font-weight: 700; margin: 0; line-height: 1.3; color: var(--texte); }
+.casCarte-trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--trait); margin-top: var(--espace-6); }
+@media (max-width: 860px) { .casCarte-trois { grid-template-columns: minmax(0, 1fr); } }
+.casCase { background: var(--fond-carte); padding: var(--espace-6); }
+.casCase-qui {
+  font-size: var(--intertitre);
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+  margin-bottom: var(--espace-3);
+}
+.casCase p { margin: 0; font-size: var(--corps-petit); line-height: 1.6; color: var(--texte-courant); }
+.casCase p + p { margin-top: var(--espace-3); }
+.casCase-dit {
+  font-style: normal;
+  color: var(--texte);
+  background: var(--fond-calme);
+  border-radius: var(--rayon-m);
+  padding: var(--espace-3) var(--espace-4);
+  margin: 0;
+  font-size: var(--corps-petit);
+  line-height: 1.5;
+}
+.casCase-rien { color: var(--vermillon-texte); font-weight: 700; }
+
+/* ================= Liste de ce qui reste à vérifier ================= */
+
+.aVerifier {
+  margin-top: var(--espace-11);
+  background: var(--fond-calme);
+  border-left: 3px solid var(--vermillon);
+  border-radius: 0 var(--rayon-m) var(--rayon-m) 0;
+  padding: var(--espace-8);
+}
+.aVerifier-titre { font-size: var(--titre-3); font-weight: 700; margin: var(--espace-2) 0 0 0; color: var(--texte); line-height: 1.3; }
+.aVerifier p { margin: var(--espace-3) 0 0 0; font-size: var(--corps-petit); line-height: 1.6; color: var(--texte-courant); }
+.aVerifier ul { margin: var(--espace-4) 0 0 0; padding-left: 20px; font-size: var(--corps-petit); line-height: 1.7; color: var(--texte-courant); }
+.aVerifier li { margin-top: var(--espace-2); }
+.aVerifier .intertitre { color: var(--vermillon-texte); }
+
+/* ================= Bandeau d'essai ================= */
+
+.essaiBandeau {
+  background: var(--vermillon);
+  color: #ffffff;
+  font-size: var(--corps-petit);
+  text-align: center;
+  padding: var(--espace-2) var(--espace-14);
+}
+
+/* ================= Téléphone ================= */
+
+@media (max-width: 700px) {
+  .enTete { padding: 40px 20px 48px 20px; }
+  .essaiBandeau { padding: var(--espace-2) 20px; }
+  .tel { max-width: 320px; }
+  .journee { gap: var(--espace-11); }
+  .moment { gap: var(--espace-8); }
+  .colonne, .aVerifier, .autreCote { padding: var(--espace-6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fil .msg { transition: none; }
+  .fil.rejoue .msg { opacity: 1 !important; transform: none !important; }
+  .rejouer { display: none; }
+}

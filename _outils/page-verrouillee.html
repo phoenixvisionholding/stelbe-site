@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Stelbe</title>
+<link rel="icon" href="__RACINE__favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="__RACINE__apple-touch-icon.png">
+<style>
+@font-face{font-family:"SG";src:url("__RACINE__polices/space-grotesk-500.woff2") format("woff2");font-weight:500}
+html,body{height:100%;margin:0}
+body{background:#0b1418;color:#e8eef0;font-family:"SG",system-ui,sans-serif;display:flex;align-items:center;justify-content:center}
+#v{display:none;width:100%;max-width:340px;padding:24px;text-align:center}
+#v img{width:112px;height:112px}
+#v p{color:#9fb3b8;margin:18px 0 22px;font-size:15px;line-height:1.5}
+#v input{box-sizing:border-box;width:100%;padding:14px 16px;border-radius:10px;border:1px solid #2a3a40;background:#121e23;color:#fff;font:inherit;font-size:16px}
+#v button{margin-top:12px;width:100%;padding:14px;border:0;border-radius:10px;background:#e0482b;color:#fff;font:inherit;font-size:16px;cursor:pointer}
+#e{color:#ff8a73;min-height:20px;font-size:14px;margin-top:10px}
+</style>
+</head>
+<body>
+<form id="v" autocomplete="off">
+  <img src="__RACINE__favicon.svg" alt="Stelbe">
+  <p>Aperçu privé.<br>Entrez le mot de passe qu'on vous a donné.</p>
+  <input id="m" type="password" placeholder="Mot de passe" autofocus>
+  <button type="submit">Entrer</button>
+  <div id="e"></div>
+</form>
+<script>
+(function(){
+var D=__DONNEES__, K="stelbe-apercu-"+D.v;
+var u=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})};
+var hx=function(b){return btoa(String.fromCharCode.apply(null,new Uint8Array(b)))};
+function ouvrir(raw){
+  return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
+    return crypto.subtle.decrypt({name:"AES-GCM",iv:u(D.iv)},k,u(D.c));
+  }).then(function(p){
+    var h=new TextDecoder().decode(p);
+    document.open();document.write(h);document.close();
+  });
+}
+function demander(){
+  document.getElementById("v").style.display="block";
+  document.getElementById("v").onsubmit=function(ev){
+    ev.preventDefault();
+    var e=document.getElementById("e");e.textContent="…";
+    var mdp=document.getElementById("m").value;
+    crypto.subtle.importKey("raw",new TextEncoder().encode(mdp),"PBKDF2",false,["deriveBits"]).then(function(b){
+      return crypto.subtle.deriveBits({name:"PBKDF2",salt:u(D.sel),iterations:D.it,hash:"SHA-256"},b,256);
+    }).then(function(raw){
+      return ouvrir(raw).then(function(){try{localStorage.setItem(K,hx(raw))}catch(x){}});
+    }).catch(function(){e.textContent="Mot de passe incorrect.";});
+  };
+}
+var s=null;try{s=localStorage.getItem(K)}catch(x){}
+if(s){ouvrir(u(s)).catch(function(){try{localStorage.removeItem(K)}catch(x){};demander();});}
+else demander();
+})();
+</script>
+</body>
+</html>
