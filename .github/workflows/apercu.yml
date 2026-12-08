@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "Ouvrir (avec le mot de passe enregistré dans APERCU_MOT_DE_PASSE) ou fermer l'aperçu"
+        description: "Ouvrir ou fermer l'aperçu privé"
         type: choice
         options: [ouvrir, fermer]
         default: ouvrir
@@ -20,11 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install --quiet cryptography
       - name: Écrire l'accès
-        env:
-          APERCU_CLE: ${{ secrets.APERCU_CLE }}
-          APERCU_MOT_DE_PASSE: ${{ secrets.APERCU_MOT_DE_PASSE }}
         run: python3 _outils/acces.py "${{ inputs.action }}" apercu-nf7wo2/acces.json
       - name: Mettre en ligne
         env:

@@ -3,14 +3,14 @@
 Le site complet de Stelbe est servi, chiffré, à stelbe.com/apercu-nf7wo2/. Les pages ne se lisent qu'avec le mot de passe.
 La vitrine (index, mentions légales, confidentialité) n'est pas touchée. Aucun lien n'y mène, et chaque page porte `noindex`.
 
-## Ouvrir, fermer, changer le mot de passe (Cheikh, depuis GitHub)
+## Ouvrir ou fermer (Cheikh, depuis GitHub, aucun réglage)
 
-- Une seule fois : dans Settings › Secrets and variables › Actions, deux secrets :
-  `APERCU_CLE` (la clé du site, donnée par Claude) et `APERCU_MOT_DE_PASSE` (le mot de passe à donner aux visiteurs).
-- Ouvrir ou fermer : Actions › « Aperçu privé - ouvrir ou fermer » › Run workflow › choisir ouvrir ou fermer.
-- Changer le mot de passe : modifier le secret `APERCU_MOT_DE_PASSE`, puis lancer « ouvrir ».
-  L'ancien mot de passe ne marche plus, même pour ceux qui l'avaient déjà tapé.
-- Le changement se voit en ligne en une à deux minutes.
+Actions › « Aperçu privé - ouvrir ou fermer » › Run workflow › choisir ouvrir ou fermer. En ligne en une à deux minutes.
+
+## Changer le mot de passe (Claude)
+
+`APERCU_CLE='…' APERCU_MOT_DE_PASSE='…' python3 _outils/acces.py mot-de-passe apercu-nf7wo2/acces.json`, puis pousser sur `main`.
+L'ancien mot de passe ne marche plus pour personne. La clé du site (APERCU_CLE) est gardée par Cheikh, jamais dans le dépôt.
 
 ## Mettre à jour le site (Claude)
 
