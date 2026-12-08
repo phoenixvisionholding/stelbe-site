@@ -29,33 +29,38 @@ body{background:#0b1418;color:#e8eef0;font-family:"SG",system-ui,sans-serif;disp
 </form>
 <script>
 (function(){
-var D=__DONNEES__, K="stelbe-apercu-"+D.v;
+var D=__DONNEES__, R="__RACINE__";
 var u=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})};
-var hx=function(b){return btoa(String.fromCharCode.apply(null,new Uint8Array(b)))};
-function ouvrir(raw){
+var e64=function(b){return btoa(String.fromCharCode.apply(null,new Uint8Array(b)))};
+var f=document.getElementById("v"), p=f.querySelector("p"), err=document.getElementById("e");
+function voir(t){f.style.display="block";if(t){p.innerHTML=t;f.querySelector("input").style.display="none";f.querySelector("button").style.display="none";}}
+function afficher(raw){
   return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
     return crypto.subtle.decrypt({name:"AES-GCM",iv:u(D.iv)},k,u(D.c));
-  }).then(function(p){
-    var h=new TextDecoder().decode(p);
-    document.open();document.write(h);document.close();
-  });
+  }).then(function(x){var h=new TextDecoder().decode(x);document.open();document.write(h);document.close();});
 }
-function demander(){
-  document.getElementById("v").style.display="block";
-  document.getElementById("v").onsubmit=function(ev){
-    ev.preventDefault();
-    var e=document.getElementById("e");e.textContent="…";
-    var mdp=document.getElementById("m").value;
-    crypto.subtle.importKey("raw",new TextEncoder().encode(mdp),"PBKDF2",false,["deriveBits"]).then(function(b){
-      return crypto.subtle.deriveBits({name:"PBKDF2",salt:u(D.sel),iterations:D.it,hash:"SHA-256"},b,256);
-    }).then(function(raw){
-      return ouvrir(raw).then(function(){try{localStorage.setItem(K,hx(raw))}catch(x){}});
-    }).catch(function(){e.textContent="Mot de passe incorrect.";});
+fetch(R+"acces.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(A){
+  var K="stelbe-apercu";
+  if(!A.ouvert){try{localStorage.removeItem(K)}catch(x){};voir("Cet aperçu est fermé pour le moment.");return;}
+  var s=null;try{s=JSON.parse(localStorage.getItem(K)||"null")}catch(x){}
+  if(s&&s.v===A.v){afficher(u(s.k)).catch(function(){try{localStorage.removeItem(K)}catch(x){};demander(A);});}
+  else demander(A);
+}).catch(function(){voir("Page momentanément indisponible. Réessayez dans un instant.");});
+function demander(A){
+  voir();
+  f.onsubmit=function(ev){
+    ev.preventDefault();err.textContent="…";
+    crypto.subtle.importKey("raw",new TextEncoder().encode(document.getElementById("m").value),"PBKDF2",false,["deriveBits"]).then(function(b){
+      return crypto.subtle.deriveBits({name:"PBKDF2",salt:u(A.sel),iterations:A.it,hash:"SHA-256"},b,256);
+    }).then(function(dk){
+      return crypto.subtle.importKey("raw",dk,"AES-GCM",false,["decrypt"]);
+    }).then(function(k){
+      return crypto.subtle.decrypt({name:"AES-GCM",iv:u(A.iv)},k,u(A.w));
+    }).then(function(cle){
+      return afficher(cle).then(function(){try{localStorage.setItem("stelbe-apercu",JSON.stringify({v:A.v,k:e64(cle)}))}catch(x){}});
+    }).catch(function(){err.textContent="Mot de passe incorrect.";});
   };
 }
-var s=null;try{s=localStorage.getItem(K)}catch(x){}
-if(s){ouvrir(u(s)).catch(function(){try{localStorage.removeItem(K)}catch(x){};demander();});}
-else demander();
 })();
 </script>
 </body>

@@ -1,0 +1,38 @@
+name: Aperçu privé - ouvrir ou fermer
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Ouvrir (avec le mot de passe enregistré dans APERCU_MOT_DE_PASSE) ou fermer l'aperçu"
+        type: choice
+        options: [ouvrir, fermer]
+        default: ouvrir
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: apercu
+
+jobs:
+  acces:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet cryptography
+      - name: Écrire l'accès
+        env:
+          APERCU_CLE: ${{ secrets.APERCU_CLE }}
+          APERCU_MOT_DE_PASSE: ${{ secrets.APERCU_MOT_DE_PASSE }}
+        run: python3 _outils/acces.py "${{ inputs.action }}" apercu-nf7wo2/acces.json
+      - name: Mettre en ligne
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "Aperçu Stelbe"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add apercu-nf7wo2/acces.json
+          git commit -m "Aperçu : ${{ inputs.action }}" || echo "Rien à changer"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
