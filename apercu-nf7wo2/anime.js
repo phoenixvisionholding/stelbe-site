@@ -64,18 +64,12 @@
           return;
         }
 
-        var sujet = 'Demande d\'accès à Stelbe';
-        var corps = 'Bonjour,\n\nJe souhaite essayer Stelbe sur un chantier.\n\n'
-                  + 'Me joindre : ' + v + '\n';
-        var lien = 'mailto:' + DESTINATAIRE
-                 + '?subject=' + encodeURIComponent(sujet)
-                 + '&body=' + encodeURIComponent(corps);
-
+        /* Le site privé : le numéro tapé mène au choix de l'offre, puis WhatsApp s'ouvre (demande de Cheikh du 11 décembre 2026). */
         note.setAttribute('data-etat', 'ok');
         note.setAttribute('role', 'status');
-        note.textContent = 'Votre messagerie s\'ouvre avec le message prêt. '
-                         + 'Si rien ne s\'ouvre, écrivez à ' + DESTINATAIRE + '.';
-        window.location.href = lien;
+        note.textContent = 'Merci. Choisissez maintenant votre offre : WhatsApp s\'ouvre ensuite.';
+        var tarif = document.getElementById('tarif');
+        if (tarif) { tarif.scrollIntoView({ behavior: reduit ? 'auto' : 'smooth' }); }
       });
     });
   }
