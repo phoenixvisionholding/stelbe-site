@@ -2083,8 +2083,7 @@ img { max-width: 100%; }
 
 .page { max-width: none; }
 @media (min-width: 761px) {
-  .page > .nav, .page > .heroBande, .page > .filmBande, .page > .bandeFaits,
-  .page > .section, .page > .pied {
+  .page > *:not(.monde) {
     padding-left: max(56px, calc((100% - 1208px) / 2));
     padding-right: max(56px, calc((100% - 1208px) / 2));
   }
