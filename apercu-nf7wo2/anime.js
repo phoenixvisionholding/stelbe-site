@@ -133,7 +133,7 @@
 
       gsap.set(groupe, { transformOrigin: '50% 50%' });
 
-      var tl = gsap.timeline({ repeat: -1, repeatDelay: 0.6, paused: true });
+      var tl = gsap.timeline({ paused: true });
 
       tl.to(pieces, {
         opacity: 1, duration: 0.45, ease: 'power2.out',
@@ -151,13 +151,6 @@
       }
       tl.fromTo(compteRendu, { opacity: 0, scale: 0.7 },
         { opacity: 1, scale: 1, duration: 0.7, ease: 'back.out(1.4)' }, 'depart+=1.7');
-      tl.to({}, { duration: 2.6 });
-      tl.to([etoile, satellite, compteRendu].filter(Boolean),
-        { opacity: 0, duration: 0.5, ease: 'power1.in' });
-      tl.set(etoile, { opacity: 0.06 });
-      tl.set(groupe, { scale: 1 });
-      tl.set(pieces, { opacity: 0 });
-      tl.set(liseres, { opacity: 0 });
 
       timelines.bandeau = tl;
       var nettoyer = brancherBoucle(tl, boite);
@@ -169,7 +162,7 @@
       var pieces = gsap.utils.toArray('#bandeauVisuel .piece--mobile');
       if (!pieces.length) return;
 
-      var tl = gsap.timeline({ repeat: -1, repeatDelay: 0.8, paused: true });
+      var tl = gsap.timeline({ paused: true });
 
       /* Les fiches montent au lieu de glisser de côté : une carte pleine
          largeur qui se décale en x déborde l'écran pendant la boucle. */
@@ -180,9 +173,6 @@
       tl.to(pieces, { opacity: 0.18, duration: 0.4, stagger: 0.04 }, 'sortie');
       tl.fromTo(compteRendu, { opacity: 0, y: 16 },
         { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 'sortie+=0.25');
-      tl.to({}, { duration: 2.4 });
-      tl.to(compteRendu, { opacity: 0, duration: 0.4 });
-      tl.set(pieces, { opacity: 0 });
 
       timelines.bandeauMobile = tl;
       var nettoyer = brancherBoucle(tl, boite);
@@ -721,7 +711,7 @@
       tl.to(c.bande, { x: r.x, width: r.w, duration: 0.55, ease: 'power2.inOut' }, '+=0.9');
       tl.call(dire('Ce qui reste'), null, '<0.2');
       if (rouges.length) {
-        tl.to(rouges, { scale: 1.1, duration: 0.16, ease: 'power1.inOut', yoyo: true, repeat: 1, stagger: 0.07 }, '+=0.35');
+        tl.to(rouges, { opacity: 1, duration: 0.2 }, '+=0.35');
       }
       if (note) {
         tl.fromTo(note, { opacity: 0.35 }, { opacity: 1, duration: 0.5, ease: 'power1.out', immediateRender: false }, '<');
@@ -833,12 +823,6 @@
         boucle.to(j, { opacity: 1, scale: 1, duration: 0.2 }, t);
         boucle.to(j, { left: pc(p[0]), top: pc(p[1]), duration: 1.0, ease: 'power2.out' }, t);
         boucle.to(j, { opacity: 0, duration: 0.2 }, t + 0.95);
-        if (etoile) {
-          boucle.to(etoile, { scale: 1.07, duration: 0.16, yoyo: true, repeat: 1, ease: 'power1.inOut' }, t - 0.05);
-        }
-        if (pastilles[d[0]]) {
-          boucle.to(pastilles[d[0]], { scale: 1.08, duration: 0.16, yoyo: true, repeat: 1, ease: 'power1.inOut' }, t + 0.95);
-        }
       });
       boucle.to({}, { duration: 0.4 }, 6.0);
 
@@ -1182,11 +1166,6 @@
         var sx = X(D.star[0]), sy = Y(D.star[1]), tt = (petit ? 26 : 40) * (0.6 + 0.4 * e);
         ctx.save();
         ctx.globalAlpha = e;
-        var g = ctx.createRadialGradient(sx, sy, 0, sx, sy, tt * 1.6);
-        g.addColorStop(0, 'rgba(226, 73, 42, .32)');
-        g.addColorStop(1, 'rgba(226, 73, 42, 0)');
-        ctx.fillStyle = g;
-        ctx.beginPath(); ctx.arc(sx, sy, tt * 1.6, 0, 6.2832); ctx.fill();
         ctx.translate(sx - tt * 0.45, sy - tt * 0.53);
         ctx.scale(tt / 120, tt / 120);
         ctx.fillStyle = '#FFFFFF'; ctx.fill(etoile[0]);

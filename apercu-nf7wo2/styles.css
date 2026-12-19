@@ -122,7 +122,7 @@ img { max-width: 100%; }
 
 .intertitre {
   font-size: var(--intertitre);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--texte-doux);
@@ -131,7 +131,7 @@ img { max-width: 100%; }
 .titreSection {
   margin: var(--espace-3) 0 0 0;
   font-size: var(--titre-2);
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.15;
   color: var(--texte);
 }
@@ -177,7 +177,7 @@ img { max-width: 100%; }
   display: inline-block;
   background: var(--action);
   color: #ffffff;
-  font-weight: 700;
+  font-weight: 500;
   padding: 12px 18px;
   border-radius: var(--rayon-s);
   text-decoration: none;
@@ -202,7 +202,7 @@ img { max-width: 100%; }
   margin: var(--espace-6) 0 0 0;
   font-size: var(--titre-1);
   line-height: 1.07;
-  font-weight: 700;
+  font-weight: 500;
   color: #ffffff;
 }
 .heroChapo {
@@ -423,7 +423,7 @@ img { max-width: 100%; }
   display: inline-block;
   font-family: inherit;
   font-size: var(--corps);
-  font-weight: 700;
+  font-weight: 500;
   padding: var(--espace-4) var(--espace-6);
   border-radius: var(--rayon-s);
   border: 0;
@@ -445,7 +445,7 @@ img { max-width: 100%; }
 .formAcces-label {
   display: block;
   font-size: var(--intertitre);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   margin-bottom: 10px;
@@ -505,7 +505,7 @@ img { max-width: 100%; }
   font-size: var(--intertitre);
   color: var(--texte-doux);
 }
-.planning-jour--fort { color: var(--texte); font-weight: 700; }
+.planning-jour--fort { color: var(--texte); font-weight: 500; }
 .planning-barre {
   flex: 1;
   min-width: 0;
@@ -584,7 +584,7 @@ img { max-width: 100%; }
 }
 .reserves-titre {
   font-size: var(--intertitre);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--texte-doux);
@@ -643,7 +643,7 @@ img { max-width: 100%; }
   text-decoration-color: var(--texte-doux);
   text-decoration-thickness: 1px;
 }
-.reserve--ouverte .reserve-texte { color: var(--texte); font-weight: 700; }
+.reserve--ouverte .reserve-texte { color: var(--texte); font-weight: 500; }
 
 .reserve-vignette {
   flex-shrink: 0;
@@ -717,7 +717,7 @@ img { max-width: 100%; }
 .journalPiece-etiquette {
   display: block;
   font-size: var(--etiquette);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--texte-doux);
@@ -760,7 +760,7 @@ img { max-width: 100%; }
 }
 .journalDoc-titre {
   font-size: var(--corps);
-  font-weight: 700;
+  font-weight: 500;
   color: var(--texte);
   margin-top: var(--espace-1);
 }
@@ -790,7 +790,7 @@ img { max-width: 100%; }
 .journalRoles-titre {
   margin: 0;
   font-size: var(--corps);
-  font-weight: 700;
+  font-weight: 500;
   color: var(--texte);
 }
 .journalRoles-grille {
@@ -867,7 +867,7 @@ img { max-width: 100%; }
 
 .argentCarte-total {
   font-size: clamp(26px, 2.6vw, 30px);
-  font-weight: 700;
+  font-weight: 500;
   color: var(--texte);
   margin-top: var(--espace-1);
   /* chiffres de largeur fixe : le montant ne tremble pas en défilant */
@@ -1005,10 +1005,10 @@ img { max-width: 100%; }
 
 /* ================= Le principe ================= */
 
-.etape-numero { font-size: var(--corps-petit); font-weight: 700; color: var(--action); }
+.etape-numero { font-size: var(--corps-petit); font-weight: 500; color: var(--action); }
 .etape-titre {
   font-size: var(--titre-3);
-  font-weight: 700;
+  font-weight: 500;
   margin: var(--espace-3) 0 0 0;
   line-height: 1.3;
 }
@@ -1067,7 +1067,7 @@ img { max-width: 100%; }
 }
 /* Sans script, la première reste lisible : la boucle ne crée pas le contenu */
 .bulle--premiere { opacity: 1; }
-.bulle-qui { font-size: var(--etiquette); font-weight: 700; letter-spacing: .08em;
+.bulle-qui { font-size: var(--etiquette); font-weight: 500; letter-spacing: .08em;
              text-transform: uppercase; color: var(--texte-doux); }
 .bulle-quoi { font-size: var(--mention); line-height: 1.45; color: var(--texte);
               margin-top: var(--espace-1); }
@@ -1085,7 +1085,7 @@ img { max-width: 100%; }
 .alerte--urgent { border-left-color: var(--vermillon); }
 .alerte-quand {
   font-size: var(--intertitre);
-  font-weight: 700;
+  font-weight: 500;
   color: var(--texte-doux);
   display: flex;
   align-items: center;
@@ -1117,7 +1117,7 @@ img { max-width: 100%; }
   border-radius: var(--rayon-m);
   padding: var(--espace-6);
 }
-.memoireCarte-titre { font-size: var(--titre-3); font-weight: 700; color: var(--texte); line-height: 1.3; }
+.memoireCarte-titre { font-size: var(--titre-3); font-weight: 500; color: var(--texte); line-height: 1.3; }
 .memoireCarte-texte { margin-top: var(--espace-2); font-size: var(--corps-petit); line-height: 1.6; color: var(--texte-courant); }
 
 /* ================= Chacun y gagne ================= */
@@ -1126,7 +1126,7 @@ img { max-width: 100%; }
 .gainCarte-titre {
   margin-top: var(--espace-4);
   font-size: var(--chapeau);
-  font-weight: 700;
+  font-weight: 500;
   color: var(--texte);
   line-height: 1.3;
 }
@@ -1190,7 +1190,7 @@ img { max-width: 100%; }
   border-radius: var(--rayon-l);
   padding: var(--espace-8) var(--espace-14);
 }
-.tarifCadre-prix { font-size: clamp(21px, 2.4vw, 26px); font-weight: 700; line-height: 1.3; }
+.tarifCadre-prix { font-size: clamp(21px, 2.4vw, 26px); font-weight: 500; line-height: 1.3; }
 .tarifCadre-note { font-size: var(--corps-petit); color: var(--texte-doux); margin-top: var(--espace-3); }
 
 /* ================= Les questions ================= */
@@ -1202,7 +1202,7 @@ img { max-width: 100%; }
   gap: var(--espace-6);
   max-width: 46em;
 }
-.question-titre { font-size: var(--chapeau); font-weight: 700; margin: 0; line-height: 1.3; }
+.question-titre { font-size: var(--chapeau); font-weight: 500; margin: 0; line-height: 1.3; }
 .question-texte { margin: var(--espace-2) 0 0 0; font-size: var(--corps); line-height: 1.6; color: var(--texte-courant); }
 
 /* ================= L'appel final ================= */
@@ -1245,7 +1245,7 @@ img { max-width: 100%; }
   color: var(--texte-doux);
   margin-top: var(--espace-1);
 }
-.piece-auteur { font-size: var(--etiquette); font-weight: 700; color: var(--action); }
+.piece-auteur { font-size: var(--etiquette); font-weight: 500; color: var(--action); }
 .piece-auteur--alerte { color: var(--vermillon-texte); }
 
 .piece-message {
@@ -1262,7 +1262,7 @@ img { max-width: 100%; }
 }
 .piece-etiquette--ticket { color: #8a7f66; }
 
-.piece-valeur { font-size: 11px; font-weight: 700; color: var(--texte); margin-top: var(--espace-1); }
+.piece-valeur { font-size: 11px; font-weight: 500; color: var(--texte); margin-top: var(--espace-1); }
 .piece-valeur--forte { font-size: 13px; }
 
 .piece-barre {
@@ -1302,7 +1302,7 @@ img { max-width: 100%; }
   text-transform: uppercase;
   color: var(--texte-doux);
 }
-.carteCr-titre { font-size: 17px; font-weight: 700; color: var(--texte); margin-top: var(--espace-1); }
+.carteCr-titre { font-size: 17px; font-weight: 500; color: var(--texte); margin-top: var(--espace-1); }
 .carteCr-bloc { margin-top: 15px; }
 .carteCr-soustitre {
   font-size: 10px;
@@ -1353,7 +1353,7 @@ img { max-width: 100%; }
   padding: var(--espace-6);
   border-left: 3px solid var(--turquoise-vif);
 }
-.gainLarge-titre { font-size: clamp(19px, 2vw, 22px); font-weight: 700; color: var(--texte); line-height: 1.3; }
+.gainLarge-titre { font-size: clamp(19px, 2vw, 22px); font-weight: 500; color: var(--texte); line-height: 1.3; }
 .gainLarge-texte { margin-top: var(--espace-3); font-size: var(--corps); line-height: 1.6; color: var(--texte-courant); }
 
 /* ================= Pied de page ================= */
@@ -1409,7 +1409,7 @@ img { max-width: 100%; }
 
 .legal h2 {
   font-size: var(--titre-3);
-  font-weight: 700;
+  font-weight: 500;
   color: var(--texte);
   line-height: 1.3;
   margin: var(--espace-11) 0 0 0;
@@ -1445,7 +1445,7 @@ img { max-width: 100%; }
   border-radius: 4px;
   padding: 1px 6px;
   color: var(--vermillon-texte);
-  font-weight: 700;
+  font-weight: 500;
   font-size: .95em;
 }
 
@@ -1604,7 +1604,7 @@ img { max-width: 100%; }
   border-radius: 999px;
   padding: 9px 16px;
   font-size: var(--corps-petit);
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.2;
   color: var(--texte);
   white-space: nowrap;
@@ -1703,7 +1703,7 @@ img { max-width: 100%; }
 .crPage-type {
   margin-left: auto;
   font-size: 9.5px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: .14em;
   text-transform: uppercase;
   text-align: right;
@@ -1716,7 +1716,7 @@ img { max-width: 100%; }
   color: #4e6672;
 }
 .crPage-corps { padding: 16px 18px 6px 18px; display: flex; flex-direction: column; }
-.crPage-titre { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.15; color: #1d2b33; }
+.crPage-titre { margin: 0; font-size: 22px; font-weight: 500; line-height: 1.15; color: #1d2b33; }
 .crPage-sous { margin: 5px 0 0 0; font-size: 11.5px; line-height: 1.4; color: #4e6672; }
 
 .crPage-couverture { margin: 14px 0 0 0; }
@@ -1731,7 +1731,7 @@ img { max-width: 100%; }
 .crPage-couverture img { aspect-ratio: 16 / 9; }
 .crPage figcaption { margin-top: 5px; font-size: 10.5px; color: #4e6672; }
 
-.crPage-h { margin: 18px 0 8px 0; font-size: 14px; font-weight: 700; color: #14565c; }
+.crPage-h { margin: 18px 0 8px 0; font-size: 14px; font-weight: 500; color: #14565c; }
 .crPage-h--premier { margin-top: 2px; }
 .crPage-h-note { font-size: 11.5px; font-weight: 500; color: #4e6672; }
 
@@ -1745,7 +1745,7 @@ img { max-width: 100%; }
   background: #e4eeee;
   color: #14565c;
   font-size: 9.5px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: .07em;
   text-transform: uppercase;
   text-align: left;
@@ -1753,24 +1753,24 @@ img { max-width: 100%; }
 }
 .crTable td { padding: 7px 6px; border-bottom: 1px solid #dce5e5; vertical-align: middle; color: #1d2b33; }
 .crTable .n { text-align: right; font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; white-space: nowrap; }
-.crTable-lot { font-weight: 700; }
+.crTable-lot { font-weight: 500; }
 .crTable-jour { white-space: nowrap; }
 .crTable-devis { display: block; font-size: 10px; font-weight: 400; color: #4e6672; }
-.crTable-total td { font-weight: 700; background: #f1f5f5; border-bottom: 0; }
+.crTable-total td { font-weight: 500; background: #f1f5f5; border-bottom: 0; }
 
 .crPuce {
   display: inline-block;
   padding: 4px 8px;
   border-radius: 10px;
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 500;
   color: #ffffff;
   white-space: nowrap;
 }
 .crPuce--ok { background: #177378; }
 .crPuce--rouge { background: var(--vermillon-texte); }
-.crVous, .crRouge { display: inline-block; font-weight: 700; color: var(--vermillon-texte); }
-.crNote { margin: 10px 0 0 0; font-size: 11.5px; font-weight: 700; line-height: 1.4; color: var(--vermillon-texte); }
+.crVous, .crRouge { display: inline-block; font-weight: 500; color: var(--vermillon-texte); }
+.crNote { margin: 10px 0 0 0; font-size: 11.5px; font-weight: 500; line-height: 1.4; color: var(--vermillon-texte); }
 
 .crPage-pied {
   margin-top: auto;
@@ -1803,7 +1803,7 @@ img { max-width: 100%; }
   right: 0;
   margin-bottom: 4px;
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--action);
   white-space: nowrap;
 }
@@ -1815,7 +1815,7 @@ img { max-width: 100%; }
   align-items: baseline;
   gap: var(--espace-2) var(--espace-6);
 }
-.crPied-titre { margin: 0; font-size: var(--corps); font-weight: 700; color: var(--texte); }
+.crPied-titre { margin: 0; font-size: var(--corps); font-weight: 500; color: var(--texte); }
 .crPied-liste {
   list-style: none;
   margin: 0;
@@ -1873,7 +1873,7 @@ img { max-width: 100%; }
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-weight: 700;
+  font-weight: 500;
   text-decoration: none;
   color: var(--texte);
 }
@@ -1942,7 +1942,7 @@ img { max-width: 100%; }
 }
 .film-lecture-rond svg { margin-left: 4px; }
 .film-lecture:hover .film-lecture-rond { transform: scale(1.06); }
-.film-lecture-texte { font-size: var(--corps); font-weight: 700; }
+.film-lecture-texte { font-size: var(--corps); font-weight: 500; }
 .film-lecture:focus-visible { outline: 3px solid var(--turquoise-clair); outline-offset: -6px; border-radius: 14px; }
 
 @media (max-width: 760px) {
@@ -2003,7 +2003,7 @@ img { max-width: 100%; }
 }
 .offre-nom {
   font-size: var(--intertitre);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: .16em;
   text-transform: uppercase;
   color: var(--texte-doux);
@@ -2017,7 +2017,7 @@ img { max-width: 100%; }
 }
 .offre-prix strong {
   font-size: clamp(34px, 3.6vw, 42px);
-  font-weight: 700;
+  font-weight: 500;
   color: var(--texte);
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -2049,7 +2049,7 @@ img { max-width: 100%; }
 .offreInclus-titre {
   margin: 0;
   font-size: var(--intertitre);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: .16em;
   text-transform: uppercase;
   color: var(--texte-doux);
@@ -2074,3 +2074,62 @@ img { max-width: 100%; }
 /* Le chapeau du tarif etait centre du temps de l'encadre unique ;
    il s'aligne sur le titre maintenant que la section est en deux colonnes. */
 .tarif-chapo { margin-left: 0; margin-right: 0; }
+
+/* ================= Passe « moins IA », 19 décembre 2026 =================
+   Même marque (logo, ardoise, turquoise, vermillon, Space Grotesk), mêmes sections.
+   Ce qui change : la page prend toute la largeur, les petits titres passent
+   en minuscules, les titres en 500, plus de halo ni d'ombre colorée,
+   le haut de page garde une action principale et une secondaire. */
+
+.page { max-width: none; }
+@media (min-width: 761px) {
+  .page > .nav, .page > .heroBande, .page > .filmBande, .page > .bandeFaits,
+  .page > .section, .page > .pied {
+    padding-left: max(56px, calc((100% - 1208px) / 2));
+    padding-right: max(56px, calc((100% - 1208px) / 2));
+  }
+}
+
+/* Petits titres : en minuscules, sans espacement de lettres */
+.intertitre, .formAcces-label, .reserves-titre, .journalPiece-etiquette, .journalDoc-chantier,
+.journalRole-qui, .bulle-qui, .langueCarte-source, .piece-etiquette, .carteCr-chantier,
+.carteCr-soustitre, .offre-nom, .offreInclus-titre {
+  text-transform: none;
+  letter-spacing: 0;
+}
+.intertitre { font-size: var(--corps-petit); font-weight: 500; color: var(--texte-doux); }
+.bulle-qui, .piece-etiquette, .carteCr-chantier, .carteCr-soustitre, .journalPiece-etiquette { font-size: 11px; }
+
+/* Titres : la taille fait la hiérarchie, pas la graisse */
+.heroTitre, .titreSection { font-weight: 500; letter-spacing: -0.01em; }
+
+/* Haut de page */
+.heroTitre { font-size: clamp(32px, 3.6vw, 48px); line-height: 1.1; max-width: 15em; }
+.heroBande { padding-top: var(--espace-14); padding-bottom: var(--espace-14); }
+.heroRangee { align-items: center; gap: var(--espace-14); }
+.heroActions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-4) var(--espace-8); margin-top: var(--espace-8); }
+.heroActions .heroFilm { display: inline-flex; align-items: center; gap: var(--espace-3); color: #ffffff; text-decoration: none; font-weight: 500; }
+.heroActions .heroFilm:hover { color: #c5d2d7; }
+.heroMention { margin-top: var(--espace-6); }
+
+/* Plus de lueur ni d'ombre colorée */
+.film-lecture-rond { box-shadow: none; }
+.constellation-jeton--rouge { box-shadow: none; }
+
+/* La mémoire du chantier : la constellation à côté du texte */
+.memoireTete { display: grid; grid-template-columns: minmax(0, 1fr) 560px; gap: var(--espace-14); align-items: center; margin-bottom: var(--espace-11); }
+.memoireTete .heroBoite { height: 570px; }
+@media (max-width: 1100px) {
+  .memoireTete { grid-template-columns: minmax(0, 1fr); }
+  .memoireTete .heroBoite { justify-self: center; max-width: 100%; }
+}
+@media (max-width: 700px) { .memoireTete .heroBoite { height: auto; } }
+
+/* La signature : l'horodatage, en chiffres réguliers */
+.horodatage { margin: var(--espace-2) 0 var(--espace-3); font-size: 13px; color: var(--texte-doux); font-variant-numeric: tabular-nums; }
+@media (min-width: 761px) {
+  .page > .monde .monde-tete, .page > .monde .monde-cle {
+    padding-left: max(56px, calc((100% - 1208px) / 2));
+    padding-right: max(56px, calc((100% - 1208px) / 2));
+  }
+}
